@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}"
+    />
+  </head>
+  <body>
+    <main class="auth-card">
+      <h1>{{ title }}</h1>
+      <p>Enter the email address on your account.</p>
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ category }}">{{ message }}</p>
+      {% endfor %}
+      <form method="POST">
+        {{ form.hidden_tag() }}
+        <label for="{{ form.email.id }}">{{ form.email.label.text }}</label>
+        {{ form.email(autocomplete='email') }} {% for error in form.email.errors
+        %}<span class="error">{{ error }}</span>{% endfor %} {{
+        form.submit(value=button, class_='button') }}
+      </form>
+      <p><a href="{{ url_for('auth.Login') }}">Back to log in</a></p>
+    </main>
+  </body>
+</html>

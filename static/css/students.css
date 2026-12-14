@@ -1,0 +1,90 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.Allstudents {
+  margin: 0;
+  min-height: 100vh;
+  padding: 48px 20px;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-color: #f8fafc;
+  color: #334155;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.Allstudents h1,
+h1.Allstudents {
+  margin: 0 0 24px;
+  max-width: 540px;
+  width: 100%;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.Allstudents ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  width: 100%;
+  max-width: 540px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.Allstudents li + li {
+  border-top: 1px solid #e2e8f0;
+}
+
+.Allstudents a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0f172a;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.Allstudents a::after {
+  content: "→";
+  color: #94a3b8;
+  transition:
+    transform 0.18s ease,
+    color 0.18s ease;
+}
+
+.Allstudents a:hover {
+  background-color: #f1f5f9;
+  color: #4338ca;
+}
+
+.Allstudents a:hover::after {
+  color: #4f46e5;
+  transform: translateX(4px);
+}
+
+.Allstudents a:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}

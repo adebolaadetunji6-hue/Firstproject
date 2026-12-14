@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Create a simple online store, share your products, and start taking orders."
+    />
+    <title>{{ title }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('main.static', filename='css/homepage.css') }}"
+    />
+  </head>
+  <body>
+    {% include "homepage/components/navigation.html" %}
+    <main>
+      {% include "homepage/components/hero.html" %}
+      {% include "homepage/components/benefits.html" %}
+      {% include "homepage/components/how_it_works.html" %}
+      {% include "homepage/components/features.html" %}
+      {% include "homepage/components/cta.html" %}
+    </main>
+    {% include "homepage/components/footer.html" %}
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='css/welcome.css')}}"
+    />
+  </head>
+  <body>
+    <h1>SIGN IN</h1>
+    <p>Godd to have you back.</p>
+    <h2>Enter your details to continue to your Earnstack workspace.</h2>
+    <div id="welcome">
+      <form
+        method="POST"
+        {{
+        form.hidden_tag()
+        }}
+        {{
+        form.Emailaddress.label
+        }}
+        {{form.Emailaddress()
+        }}
+        {{form.password.label
+        }}
+        {{form.password()
+        }}
+        {{
+        form.submit(class="sign in to your worlkspace-button"
+        )
+        }}
+      ></form>
+    </div>
+  </body>
+</html>

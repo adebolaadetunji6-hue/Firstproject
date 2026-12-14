@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/register.css')}}"
+    />
+  </head>
+  <body>
+    <h1>CREATE YOUR ACCOUNT</h1>
+
+    <p>Let's get your business moving</p>
+    <h2>A few details first.You'll set your business workspace next</h2>
+    <div id="register now">
+      <form method="POST">
+        {{ form.hidden_tag() }} {{ form.Fullname.label }} {{ form.Fullname() }}
+        {{ form.workemail.label }} {{ form.workemail() }} {{ form.password.label
+        }} {{ form.password() }} {{ form.Confirmpassword.label }} {{
+        form.Confirmpassword() }} {{ form.submit() }}
+      </form>
+    </div>
+  </body>
+</html>

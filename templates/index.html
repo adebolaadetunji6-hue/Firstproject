@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/index.css') }}"
+    />
+  </head>
+
+  <body class="index-body">
+    <div class="header-right">
+      <nav id="navbar">
+        <a href="{{ url_for ('main.Homepage')}}"> Home</a>
+        <a href="{{ url_for ('auth.Signup')}}">Signup</a>
+      </nav>
+    </div>
+    <section class="hero-section">
+      <div class="hero-section-left">
+        <h1 id="hero-section-heading">
+          Own an online store for your business In seconds.
+        </h1>
+
+        <p id="hero-section-paragraph">
+          Create your storefront, add products, share your link with customers,
+          and let them order easily. Everything in one place.
+        </p>
+        <h1>GOOD TO HAVE YOU BACK</h1>
+        <p>Enter your details to continue to your earnstack workspace</p>
+        <form action="{{url_for('auth.Login') }}" method="post">
+          <label for="Email address">Email:</label>
+          <input type="email" id="Email" name="email" required /><br /><br />
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="Password"
+            name="password"
+            required
+          /><br /><br />
+          <input type="submit" value="Login" />
+        </form>
+
+        <a href="{{ url_for('auth.Signup') }}">
+          <button id="hero-section-button">create your store for free</button>
+        </a>
+      </div>
+
+      <div class="hero-section-right">
+        <img
+          src="{{ url_for('static', filename='images/header1.jpg') }}"
+          alt="hero image"
+          id="hero-section-image"
+        />
+      </div>
+    </section>
+
+    <section class="hero-section-2">
+      <div class="hero-section-2-left">
+        <h1 id="hero-section-2-heading">
+          Get a business website to sell online
+        </h1>
+        <p>Your business needs an online presence...</p>
+      </div>
+
+      <div class="hero-section-2-right">
+        <img
+          src="/static/images/header2.webp"
+          alt="hero image"
+          id="hero-section-2-image"
+        />
+      </div>
+    </section>
+
+    <section class="hero-section-3">
+      <div class="hero-section-3-left">
+        <h1 id="hero-section-3-heading">
+          Share your products and sell on smoothly
+        </h1>
+        <p>
+          Share your Owna Store link anywhere. Customers can browse your
+          products, choose what they want and chat with you directly on WhatsApp
+          to complete their order.
+        </p>
+        <img
+          src="/static/images/header3.webp"
+          alt="hero image"
+          id="hero-section-3-image"
+        />
+      </div>
+
+      <div class="hero-section-3-right">
+        <h1 id="hero-section-3-heading">Know what your customers love</h1>
+        <p>
+          See how your store is performing. Track product views, customer
+          interest and your best-performing products so you can make smarter
+          selling decisions.
+          <img
+            src="/static/images/header4.webp"
+            alt="hero image"
+            id="hero-section-3-image"
+          />
+        </p>
+      </div>
+    </section>
+  </body>
+</html>

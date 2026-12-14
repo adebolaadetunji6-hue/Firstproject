@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create account</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}"
+    />
+  </head>
+  <body class="auth-page">
+    <header class="auth-topbar">
+      <a class="auth-brand" href="{{ url_for('main.Homepage') }}">
+        <span class="auth-brand-mark" aria-hidden="true">o</span>
+        <span>owna</span>
+      </a>
+      <a class="auth-back-link" href="{{ url_for('main.Homepage') }}">Back to store</a>
+    </header>
+    <main class="auth-card">
+      <p class="auth-eyebrow">START SELLING ONLINE</p>
+      <h1>Create your account</h1>
+      <p class="auth-intro">Set up your account and take the first step toward your online store.</p>
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ category }}">{{ message }}</p>
+      {% endfor %}
+      <form method="POST">
+        {{ form.hidden_tag() }} {% for field in [form.fullname, form.username,
+        form.email, form.password, form.confirm_password] %}
+        <label for="{{ field.id }}">{{ field.label.text }}</label>
+        {{ field(autocomplete='new-password' if 'password' in field.name else
+        'name' if field.name == 'fullname' else 'username' if field.name == 'username' else 'email',
+        placeholder=field.label.text) }} {% for error in field.errors %}<span class="error"
+          >{{ error }}</span
+        >{% endfor %} {% endfor %} {{ form.submit(class_='button') }}
+      </form>
+      <p class="auth-switch">Already registered? <a href="{{ url_for('auth.Login') }}">Log in</a></p>
+    </main>
+  </body>
+</html>

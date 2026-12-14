@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}"
+    />
+  </head>
+  <body class="auth-page">
+    <header class="auth-topbar">
+      <a class="auth-brand" href="{{ url_for('main.Homepage') }}">
+        <span class="auth-brand-mark" aria-hidden="true">o</span>
+        <span>owna</span>
+      </a>
+      <a class="auth-back-link" href="{{ url_for('main.Homepage') }}">Back to store</a>
+    </header>
+    <main class="auth-card">
+      <p class="auth-eyebrow">WELCOME BACK</p>
+      <h1>Welcome back</h1>
+      <p class="auth-intro">Log in to manage your store and keep your business moving.</p>
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ category }}">{{ message }}</p>
+      {% endfor %}
+      <form method="POST">
+        {{ form.hidden_tag() }}
+        <label for="{{ form.username.id }}"
+          >{{ form.username.label.text }}</label
+        >
+        {{ form.username(autocomplete='username', placeholder='Your username') }} {% for error in
+        form.username.errors %}<span class="error">{{ error }}</span>{% endfor
+        %}
+        <label for="{{ form.password.id }}"
+          >{{ form.password.label.text }}</label
+        >
+        {{ form.password(autocomplete='current-password', placeholder='Your password') }} {% for error in
+        form.password.errors %}<span class="error">{{ error }}</span>{% endfor
+        %}
+        <label class="check">{{ form.remember_me() }} Remember me</label>
+        {{ form.submit(class_='button') }}
+      </form>
+      <div class="auth-links">
+        <a href="{{ url_for('auth.ForgotPassword') }}">Forgot password?</a>
+        <a href="{{ url_for('auth.ResendVerification') }}">Resend verification email</a>
+      </div>
+      <p class="auth-switch">New here? <a href="{{ url_for('auth.Signup') }}">Create an account</a></p>
+    </main>
+  </body>
+</html>

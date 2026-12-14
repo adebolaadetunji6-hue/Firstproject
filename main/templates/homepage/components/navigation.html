@@ -1,0 +1,14 @@
+<header class="site-header">
+  <a class="brand" href="{{ url_for('main.Homepage') }}" aria-label="Owna home">
+    <span class="brand-mark" aria-hidden="true">o</span>
+    <span>owna</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#benefits">Why Owna</a>
+    <a href="#how-it-works">How it works</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="nav-login" href="{{ url_for('auth.Login') }}">Log in</a>
+    <a class="button button-small" href="{{ url_for('auth.Signup') }}">Open your store</a>
+  </div>
+</header>
