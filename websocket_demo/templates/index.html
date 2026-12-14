@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10172a" />
+    <title>Socket Room | WebSocket Classroom</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Socket Room home">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span>Socket Room</span>
+        </a>
+        <span class="lesson-label"
+          ><span class="lesson-dot"></span> LIVE DEMO</span
+        >
+      </header>
+
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">FLASK + SOCKET.IO</p>
+          <h1>One connection.<br /><span>Real-time conversation.</span></h1>
+          <p class="intro-text">
+            Open this page in two tabs, join the room from both, and watch
+            messages arrive instantly without refreshing.
+          </p>
+        </div>
+        <div class="connection-card">
+          <div class="connection-heading">
+            <span class="connection-icon" aria-hidden="true">↔</span>
+            <span>Live connection</span>
+          </div>
+          <div class="connection-state">
+            <span
+              id="connection-indicator"
+              class="state-indicator"
+              aria-hidden="true"
+            ></span>
+            <span id="connection-status" role="status">Connecting…</span>
+          </div>
+          <div class="connection-detail">
+            <span>Transport</span>
+            <strong id="transport-status">Waiting for connection</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-layout" aria-label="Live chat demonstration">
+        <div class="chat-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">THE CLASSROOM</p>
+              <h2>WebSocket chat</h2>
+            </div>
+            <span id="member-count" class="member-count">0 here</span>
+          </div>
+
+          <form id="join-form" class="join-form">
+            <label for="display-name">Choose a display name to join</label>
+            <div class="join-controls">
+              <input
+                id="display-name"
+                name="name"
+                maxlength="24"
+                autocomplete="nickname"
+                placeholder="e.g. Alex"
+                required
+              />
+              <button type="submit">
+                Join room <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p id="join-feedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+
+          <div
+            id="chat-log"
+            class="chat-log"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+          >
+            <div class="empty-state" id="empty-state">
+              <span class="empty-icon" aria-hidden="true">✳</span>
+              <strong>Your live conversation starts here</strong>
+              <span>Join the room, then send a message from another tab.</span>
+            </div>
+          </div>
+
+          <form id="message-form" class="message-form">
+            <label class="sr-only" for="message-input">Your message</label>
+            <input
+              id="message-input"
+              name="message"
+              maxlength="500"
+              placeholder="Join the room to start chatting…"
+              autocomplete="off"
+              disabled
+            />
+            <button
+              id="send-button"
+              type="submit"
+              aria-label="Send message"
+              disabled
+            >
+              <span aria-hidden="true">↑</span>
+            </button>
+          </form>
+          <p class="chat-hint">
+            Messages are broadcast live to everyone in this demo.
+          </p>
+        </div>
+
+        <aside class="lesson-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">WHAT'S HAPPENING</p>
+              <h2>Follow the events</h2>
+            </div>
+            <span class="pulse-icon" aria-hidden="true">⌁</span>
+          </div>
+
+          <ol class="event-steps">
+            <li>
+              <span class="step-number">01</span>
+              <div>
+                <strong>Connect</strong>
+                <p>The browser opens a persistent Socket.IO connection.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <div>
+                <strong>Emit an event</strong>
+                <p><code>join_classroom</code> sends your name to Python.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <div>
+                <strong>Handle on the server</strong>
+                <p>Flask-SocketIO runs the matching Python event handler.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">04</span>
+              <div>
+                <strong>Broadcast to clients</strong>
+                <p>The server pushes updates to every connected browser.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="code-note">
+            <span class="code-note-icon" aria-hidden="true">{ }</span>
+            <p>
+              <strong>Try it:</strong> open a second tab at
+              <code>127.0.0.1:5050</code> and send a message.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span>Teaching demo · Runs locally on your machine</span>
+        <span
+          >Socket.IO can use WebSocket or fall back to HTTP long-polling.</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
